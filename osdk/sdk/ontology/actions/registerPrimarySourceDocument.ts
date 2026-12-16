@@ -11,16 +11,28 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerPrimarySourceDocument {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    documentTitle: {
-      displayName: 'DocumentTitle';
+    documentId: {
+      displayName: 'DocumentId';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    documentType: {
+      displayName: 'DocumentType';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     egressPermitted: {
@@ -41,23 +53,11 @@ export namespace registerPrimarySourceDocument {
       nullable: false;
       type: 'string';
     };
-    fileFormat: {
-      displayName: 'FileFormat';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    isCurrentlyEffective: {
-      displayName: 'IsCurrentlyEffective';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
     };
     issuingAuthority: {
       displayName: 'IssuingAuthority';
@@ -65,10 +65,22 @@ export namespace registerPrimarySourceDocument {
       nullable: false;
       type: 'string';
     };
+    isVerified: {
+      displayName: 'IsVerified';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     jurisdictionCode: {
       displayName: 'JurisdictionCode';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     publicationDate: {
@@ -76,6 +88,12 @@ export namespace registerPrimarySourceDocument {
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,12 +110,16 @@ export namespace registerPrimarySourceDocument {
   };
 
   /**
-   * Registers a new government-issued primary source document into the ontology, linking it to its issuing authority and jurisdiction.
+   * Register a new government-published primary source document into the ontology, capturing issuing authority, jurisdiction, and publication metadata.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly documentTitle: ActionParam.PrimitiveType<'string'>;
+    readonly documentId: ActionParam.PrimitiveType<'string'>;
+
+    readonly documentType?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,17 +127,19 @@ export namespace registerPrimarySourceDocument {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fileFormat?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
-
-    readonly isCurrentlyEffective?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly issuingAuthority: ActionParam.PrimitiveType<'string'>;
 
+    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly jurisdictionCode: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly publicationDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace registerPrimarySourceDocument {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new government-issued primary source document into the ontology, linking it to its issuing authority and jurisdiction.
+     * Register a new government-published primary source document into the ontology, capturing issuing authority, jurisdiction, and publication metadata.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerPrimarySourceDocument.Params,
@@ -140,30 +164,33 @@ export namespace registerPrimarySourceDocument {
 }
 
 /**
- * Registers a new government-issued primary source document into the ontology, linking it to its issuing authority and jurisdiction.
+ * Register a new government-published primary source document into the ontology, capturing issuing authority, jurisdiction, and publication metadata.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} documentTitle
+ * @param {ActionParam.PrimitiveType<"string">} documentId
+ * @param {ActionParam.PrimitiveType<"string">} [documentType]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} [fileFormat]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isCurrentlyEffective]
  * @param {ActionParam.PrimitiveType<"string">} issuingAuthority
+ * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
  * @param {ActionParam.PrimitiveType<"string">} jurisdictionCode
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} [publicationDate]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerPrimarySourceDocument extends ActionDefinition<registerPrimarySourceDocument.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerPrimarySourceDocument';
-    description: 'Registers a new government-issued primary source document into the ontology, linking it to its issuing authority and jurisdiction.';
+    description: 'Register a new government-published primary source document into the ontology, capturing issuing authority, jurisdiction, and publication metadata.';
     displayName: 'Register Primary Source Document';
     modifiedEntities: {
       PrimarySourceDocument: {

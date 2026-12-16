@@ -17,24 +17,34 @@ import type {
 
 export namespace ImplementationReference {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'conformanceStatus'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'implementationId'
     | 'implementationName'
-    | 'language'
-    | 'lastVerified'
+    | 'lastConformanceCheck'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'repositoryUrl'
+    | 'testCoveragePercent'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly implementedSpecifications: IdentifierSpecification.ObjectSet;
+    readonly implementations: $SingleLinkAccessor<IdentifierSpecification>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +84,45 @@ export namespace ImplementationReference {
     /**
      *   property status: active
      *
+     *   display name: 'ImplementationId'
+     */
+    readonly implementationId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ImplementationName'
      */
     readonly implementationName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Language'
+     *   display name: 'LastConformanceCheck'
      */
-    readonly language: $PropType['string'] | undefined;
+    readonly lastConformanceCheck: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastVerified: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RepositoryUrl'
      */
     readonly repositoryUrl: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TestCoveragePercent'
+     */
+    readonly testCoveragePercent: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface ImplementationReference extends $ObjectTypeDefinition {
     strictProps: ImplementationReference.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ImplementationReference';
-    description: 'A reference to a downstream code implementation or library that consumes identifier specifications from this ontology.';
+    description: 'A reference to a downstream implementation (e.g., kotoba-lang/insurance) that conforms to one or more identifier specifications, tracking conformance status.';
     displayName: 'Implementation Reference';
     icon: {
       type: 'blueprint';
@@ -146,18 +174,24 @@ export interface ImplementationReference extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      implementedSpecifications: $ObjectMetadata.Link<IdentifierSpecification, true>;
+      implementations: $ObjectMetadata.Link<IdentifierSpecification, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +231,45 @@ export interface ImplementationReference extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ImplementationId'
+       */
+      implementationId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ImplementationName'
        */
       implementationName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Language'
+       *   display name: 'LastConformanceCheck'
        */
-      language: $PropertyDef<'string', 'nullable', 'single'>;
+      lastConformanceCheck: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      lastVerified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RepositoryUrl'
        */
       repositoryUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TestCoveragePercent'
+       */
+      testCoveragePercent: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace extractIdentifierSpecification {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    categoryCodeRange: {
-      displayName: 'CategoryCodeRange';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -20,8 +20,14 @@ export namespace extractIdentifierSpecification {
     checkDigitAlgorithm: {
       displayName: 'CheckDigitAlgorithm';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
+    };
+    checkDigitPosition: {
+      displayName: 'CheckDigitPosition';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,14 +59,32 @@ export namespace extractIdentifierSpecification {
       nullable: false;
       type: 'string';
     };
-    isDeprecated: {
-      displayName: 'IsDeprecated';
+    identifierName: {
+      displayName: 'IdentifierName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    identifierRomaji: {
+      displayName: 'IdentifierRomaji';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    specificationName: {
-      displayName: 'SpecificationName';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    specificationId: {
+      displayName: 'SpecificationId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -68,7 +92,7 @@ export namespace extractIdentifierSpecification {
     totalDigitCount: {
       displayName: 'TotalDigitCount';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
     };
     updatedAt: {
@@ -86,12 +110,14 @@ export namespace extractIdentifierSpecification {
   };
 
   /**
-   * Extracts a new identifier specification from a registered primary source document, capturing digit counts, check-digit algorithms, and category codes.
+   * Extract a new identifier specification from verified source excerpts, defining digit widths, check-digit algorithms, and category codes.
    */
   export interface Params {
-    readonly categoryCodeRange?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly checkDigitAlgorithm: ActionParam.PrimitiveType<'string'>;
+    readonly checkDigitAlgorithm?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly checkDigitPosition?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +129,17 @@ export namespace extractIdentifierSpecification {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDeprecated?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly identifierName: ActionParam.PrimitiveType<'string'>;
 
-    readonly specificationName: ActionParam.PrimitiveType<'string'>;
+    readonly identifierRomaji: ActionParam.PrimitiveType<'string'>;
 
-    readonly totalDigitCount: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly specificationId: ActionParam.PrimitiveType<'string'>;
+
+    readonly totalDigitCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace extractIdentifierSpecification {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Extracts a new identifier specification from a registered primary source document, capturing digit counts, check-digit algorithms, and category codes.
+     * Extract a new identifier specification from verified source excerpts, defining digit widths, check-digit algorithms, and category codes.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: extractIdentifierSpecification.Params,
@@ -132,29 +164,33 @@ export namespace extractIdentifierSpecification {
 }
 
 /**
- * Extracts a new identifier specification from a registered primary source document, capturing digit counts, check-digit algorithms, and category codes.
+ * Extract a new identifier specification from verified source excerpts, defining digit widths, check-digit algorithms, and category codes.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [categoryCodeRange]
- * @param {ActionParam.PrimitiveType<"string">} checkDigitAlgorithm
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [checkDigitAlgorithm]
+ * @param {ActionParam.PrimitiveType<"integer">} [checkDigitPosition]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isDeprecated]
- * @param {ActionParam.PrimitiveType<"string">} specificationName
- * @param {ActionParam.PrimitiveType<"integer">} totalDigitCount
+ * @param {ActionParam.PrimitiveType<"string">} identifierName
+ * @param {ActionParam.PrimitiveType<"string">} identifierRomaji
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} specificationId
+ * @param {ActionParam.PrimitiveType<"integer">} [totalDigitCount]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface extractIdentifierSpecification extends ActionDefinition<extractIdentifierSpecification.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'extractIdentifierSpecification';
-    description: 'Extracts a new identifier specification from a registered primary source document, capturing digit counts, check-digit algorithms, and category codes.';
+    description: 'Extract a new identifier specification from verified source excerpts, defining digit widths, check-digit algorithms, and category codes.';
     displayName: 'Extract Identifier Specification';
     modifiedEntities: {
       IdentifierSpecification: {

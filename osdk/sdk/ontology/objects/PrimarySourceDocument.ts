@@ -1,9 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IdentifierSpecification } from './IdentifierSpecification.js';
-import type { JurisdictionProfile } from './JurisdictionProfile.js';
 import type { SourceExcerpt } from './SourceExcerpt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,27 +19,36 @@ import type {
 
 export namespace PrimarySourceDocument {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'documentTitle'
+    | 'documentId'
+    | 'documentType'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fileFormat'
     | 'governanceStatus'
-    | 'isCurrentlyEffective'
     | 'issuingAuthority'
+    | 'isVerified'
     | 'jurisdictionCode'
+    | 'ontologyVerificationState'
     | 'publicationDate'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly excerpts: SourceExcerpt.ObjectSet;
-    readonly jurisdictions: JurisdictionProfile.ObjectSet;
-    readonly specifications: IdentifierSpecification.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly sourceDocument: SourceExcerpt.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,9 +58,15 @@ export namespace PrimarySourceDocument {
     /**
      *   property status: active
      *
-     *   display name: 'DocumentTitle'
+     *   display name: 'DocumentId'
      */
-    readonly documentTitle: $PropType['string'] | undefined;
+    readonly documentId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DocumentType'
+     */
+    readonly documentType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +88,9 @@ export namespace PrimarySourceDocument {
     /**
      *   property status: active
      *
-     *   display name: 'FileFormat'
-     */
-    readonly fileFormat: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'IsCurrentlyEffective'
-     */
-    readonly isCurrentlyEffective: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -97,15 +100,33 @@ export namespace PrimarySourceDocument {
     /**
      *   property status: active
      *
+     *   display name: 'IsVerified'
+     */
+    readonly isVerified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'JurisdictionCode'
      */
     readonly jurisdictionCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PublicationDate'
      */
     readonly publicationDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +169,7 @@ export interface PrimarySourceDocument extends $ObjectTypeDefinition {
     strictProps: PrimarySourceDocument.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PrimarySourceDocument';
-    description: 'A government-issued or standards-body document that authoritatively defines identifier structures, check-digit algorithms, or category codes for EMR and claims processing.';
+    description: 'An authoritative government-published document (PDF or text excerpt) that defines identifier rules for EMR/claims codes, such as MHLW notifications or EU EHDS articles.';
     displayName: 'Primary Source Document';
     icon: {
       type: 'blueprint';
@@ -157,20 +178,26 @@ export interface PrimarySourceDocument extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      excerpts: $ObjectMetadata.Link<SourceExcerpt, true>;
-      jurisdictions: $ObjectMetadata.Link<JurisdictionProfile, true>;
-      specifications: $ObjectMetadata.Link<IdentifierSpecification, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      sourceDocument: $ObjectMetadata.Link<SourceExcerpt, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,9 +207,15 @@ export interface PrimarySourceDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DocumentTitle'
+       *   display name: 'DocumentId'
        */
-      documentTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      documentId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DocumentType'
+       */
+      documentType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,21 +237,9 @@ export interface PrimarySourceDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FileFormat'
-       */
-      fileFormat: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'IsCurrentlyEffective'
-       */
-      isCurrentlyEffective: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,15 +249,33 @@ export interface PrimarySourceDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsVerified'
+       */
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'JurisdictionCode'
        */
       jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PublicationDate'
        */
       publicationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

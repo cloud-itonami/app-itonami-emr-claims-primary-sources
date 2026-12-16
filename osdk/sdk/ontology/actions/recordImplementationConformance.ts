@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordImplementationConformance {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     conformanceStatus: {
       displayName: 'ConformanceStatus';
       multiplicity: false;
@@ -47,29 +53,47 @@ export namespace recordImplementationConformance {
       nullable: false;
       type: 'string';
     };
+    implementationId: {
+      displayName: 'ImplementationId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     implementationName: {
       displayName: 'ImplementationName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    language: {
-      displayName: 'Language';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    lastVerified: {
-      displayName: 'LastVerified';
+    lastConformanceCheck: {
+      displayName: 'LastConformanceCheck';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     repositoryUrl: {
       displayName: 'RepositoryUrl';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    testCoveragePercent: {
+      displayName: 'TestCoveragePercent';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +110,11 @@ export namespace recordImplementationConformance {
   };
 
   /**
-   * Records or updates the conformance status of a downstream implementation against one or more identifier specifications.
+   * Record the conformance status of a downstream implementation against identifier specifications, including test coverage metrics.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly conformanceStatus?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -101,13 +127,19 @@ export namespace recordImplementationConformance {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly implementationId: ActionParam.PrimitiveType<'string'>;
+
     readonly implementationName: ActionParam.PrimitiveType<'string'>;
 
-    readonly language: ActionParam.PrimitiveType<'string'>;
+    readonly lastConformanceCheck?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly lastVerified?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly repositoryUrl: ActionParam.PrimitiveType<'string'>;
+
+    readonly testCoveragePercent?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace recordImplementationConformance {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records or updates the conformance status of a downstream implementation against one or more identifier specifications.
+     * Record the conformance status of a downstream implementation against identifier specifications, including test coverage metrics.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordImplementationConformance.Params,
@@ -132,29 +164,33 @@ export namespace recordImplementationConformance {
 }
 
 /**
- * Records or updates the conformance status of a downstream implementation against one or more identifier specifications.
+ * Record the conformance status of a downstream implementation against identifier specifications, including test coverage metrics.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} [conformanceStatus]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} implementationId
  * @param {ActionParam.PrimitiveType<"string">} implementationName
- * @param {ActionParam.PrimitiveType<"string">} language
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastVerified]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastConformanceCheck]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} repositoryUrl
+ * @param {ActionParam.PrimitiveType<"double">} [testCoveragePercent]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordImplementationConformance extends ActionDefinition<recordImplementationConformance.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordImplementationConformance';
-    description: 'Records or updates the conformance status of a downstream implementation against one or more identifier specifications.';
+    description: 'Record the conformance status of a downstream implementation against identifier specifications, including test coverage metrics.';
     displayName: 'Record Implementation Conformance';
     modifiedEntities: {
       ImplementationReference: {

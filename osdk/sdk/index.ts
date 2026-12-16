@@ -12,9 +12,11 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   CheckDigitRule,
+  RepositoryAnchor,
   IdentifierSpecification,
   ImplementationReference,
   JurisdictionProfile,
+  SekaiShushuDomain,
   PrimarySourceDocument,
   SourceExcerpt,
 } from './ontology/objects.js';

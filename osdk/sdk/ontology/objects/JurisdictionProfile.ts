@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PrimarySourceDocument } from './PrimarySourceDocument.js';
+import type { IdentifierSpecification } from './IdentifierSpecification.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,34 @@ import type {
 
 export namespace JurisdictionProfile {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dataProtectionLevel'
+    | 'dataRetentionYears'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jurisdictionCode'
-    | 'jurisdictionName'
     | 'lastUpdated'
-    | 'regulatoryBodyName'
+    | 'ontologyVerificationState'
+    | 'profileId'
+    | 'regionCode'
+    | 'regionName'
+    | 'regulatoryBody'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceDocument: $SingleLinkAccessor<PrimarySourceDocument>;
+    readonly jurisdictionProfiles: $SingleLinkAccessor<IdentifierSpecification>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,9 +54,9 @@ export namespace JurisdictionProfile {
     /**
      *   property status: active
      *
-     *   display name: 'DataProtectionLevel'
+     *   display name: 'DataRetentionYears'
      */
-    readonly dataProtectionLevel: $PropType['string'] | undefined;
+    readonly dataRetentionYears: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +84,45 @@ export namespace JurisdictionProfile {
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionCode'
-     */
-    readonly jurisdictionCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'JurisdictionName'
-     */
-    readonly jurisdictionName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'LastUpdated'
      */
     readonly lastUpdated: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegulatoryBodyName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly regulatoryBodyName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProfileId'
+     */
+    readonly profileId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegionCode'
+     */
+    readonly regionCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegionName'
+     */
+    readonly regionName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegulatoryBody'
+     */
+    readonly regulatoryBody: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface JurisdictionProfile extends $ObjectTypeDefinition {
     strictProps: JurisdictionProfile.StrictProps;
     requiredProps: 'entityId';
     apiName: 'JurisdictionProfile';
-    description: 'A profile representing a regulatory jurisdiction (country or region) that governs EMR and claims identifier standards.';
+    description: 'A profile capturing jurisdiction-specific rules, regulatory context, and implementation constraints for a particular country or region.';
     displayName: 'Jurisdiction Profile';
     icon: {
       type: 'blueprint';
@@ -146,18 +174,24 @@ export interface JurisdictionProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceDocument: $ObjectMetadata.Link<PrimarySourceDocument, false>;
+      jurisdictionProfiles: $ObjectMetadata.Link<IdentifierSpecification, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,9 +201,9 @@ export interface JurisdictionProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DataProtectionLevel'
+       *   display name: 'DataRetentionYears'
        */
-      dataProtectionLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      dataRetentionYears: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +231,45 @@ export interface JurisdictionProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionCode'
-       */
-      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'JurisdictionName'
-       */
-      jurisdictionName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'LastUpdated'
        */
       lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegulatoryBodyName'
+       *   display name: 'OntologyVerificationState'
        */
-      regulatoryBodyName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProfileId'
+       */
+      profileId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegionCode'
+       */
+      regionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegionName'
+       */
+      regionName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegulatoryBody'
+       */
+      regulatoryBody: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

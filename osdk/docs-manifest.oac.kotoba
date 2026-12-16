@@ -1,0 +1,42 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-emr-claims-primary-sources
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.emrclaimsprimarysources.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-emr-claims-primary-sources")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 5)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 15975)
+    (:md/sha256 "08b76921d86a0d33d1c0d921f982607f7001061159ed75667d83b8a67f6f2d3c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "eu-ehds/ehds-article14-15-excerpt.md")
+    (:md/role :doc)
+    (:md/bytes 3569)
+    (:md/sha256 "3a7ea85955342c97e1de82fd1105c51789a5e1e75cae91eca8f95f54568c5696"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "eu-ehds/ehds-article3-excerpt.md")
+    (:md/role :doc)
+    (:md/bytes 4434)
+    (:md/sha256 "472a0538c925e2188fa2f742a80dc3601dd529a054601928e76920233ab02953"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "eu-ehic/s2-decision-2009-annex1-excerpt.md")
+    (:md/role :doc)
+    (:md/bytes 12308)
+    (:md/sha256 "ce58bf95ff26188cbdf7551cb84eda7577031c8c3126c2c1ecb2afc6533a01af"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "us-naic/naic-glossary-company-code-excerpt.md")
+    (:md/role :doc)
+    (:md/bytes 3580)
+    (:md/sha256 "e44e3246c815f2c3bd74a77be395eaf852effce0d6d688df47a79e46adfb46c3"))
+
+)
