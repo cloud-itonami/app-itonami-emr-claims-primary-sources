@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PrimarySourceDocument } from './PrimarySourceDocument.js';
+import type { IdentifierSpecification } from './IdentifierSpecification.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +18,35 @@ import type {
 
 export namespace SourceExcerpt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'excerptId'
     | 'excerptText'
     | 'executionMode'
-    | 'extractionDate'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'languageCode'
-    | 'sourcePageOrSection'
+    | 'ontologyVerificationState'
+    | 'pageReference'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verificationDate'
+    | 'verificationStatus'
+    | 'verifiedBy';
 
   export interface Links {
-    readonly sourceDocument: $SingleLinkAccessor<PrimarySourceDocument>;
+    readonly excerpt: IdentifierSpecification.ObjectSet;
+    readonly excerpts: $SingleLinkAccessor<PrimarySourceDocument>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,6 +68,12 @@ export namespace SourceExcerpt {
     /**
      *   property status: active
      *
+     *   display name: 'ExcerptId'
+     */
+    readonly excerptId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExcerptText'
      */
     readonly excerptText: $PropType['string'] | undefined;
@@ -68,33 +86,27 @@ export namespace SourceExcerpt {
     /**
      *   property status: active
      *
-     *   display name: 'ExtractionDate'
-     */
-    readonly extractionDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LanguageCode'
+     *   display name: 'PageReference'
      */
-    readonly languageCode: $PropType['string'] | undefined;
+    readonly pageReference: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourcePageOrSection'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourcePageOrSection: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,6 +119,24 @@ export namespace SourceExcerpt {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerificationDate'
+     */
+    readonly verificationDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerificationStatus'
+     */
+    readonly verificationStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedBy'
+     */
+    readonly verifiedBy: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +167,7 @@ export interface SourceExcerpt extends $ObjectTypeDefinition {
     strictProps: SourceExcerpt.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SourceExcerpt';
-    description: 'A text excerpt extracted from a primary source document, used for quick reference or automated parsing.';
+    description: 'A verified excerpt from a primary source document that maps to a specific identifier specification, serving as the ground-truth reference for implementation.';
     displayName: 'Source Excerpt';
     icon: {
       type: 'blueprint';
@@ -146,18 +176,25 @@ export interface SourceExcerpt extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceDocument: $ObjectMetadata.Link<PrimarySourceDocument, false>;
+      excerpt: $ObjectMetadata.Link<IdentifierSpecification, true>;
+      excerpts: $ObjectMetadata.Link<PrimarySourceDocument, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,6 +216,12 @@ export interface SourceExcerpt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ExcerptId'
+       */
+      excerptId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExcerptText'
        */
       excerptText: $PropertyDef<'string', 'nullable', 'single'>;
@@ -191,33 +234,27 @@ export interface SourceExcerpt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExtractionDate'
-       */
-      extractionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LanguageCode'
+       *   display name: 'PageReference'
        */
-      languageCode: $PropertyDef<'string', 'nullable', 'single'>;
+      pageReference: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourcePageOrSection'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourcePageOrSection: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,6 +267,24 @@ export interface SourceExcerpt extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerificationDate'
+       */
+      verificationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerificationStatus'
+       */
+      verificationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedBy'
+       */
+      verifiedBy: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.SourceExcerpt';
     status: 'ACTIVE';

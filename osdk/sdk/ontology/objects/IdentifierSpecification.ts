@@ -1,9 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PrimarySourceDocument } from './PrimarySourceDocument.js';
-import type { CheckDigitRule } from './CheckDigitRule.js';
+import type { SourceExcerpt } from './SourceExcerpt.js';
+import type { JurisdictionProfile } from './JurisdictionProfile.js';
 import type { ImplementationReference } from './ImplementationReference.js';
+import type { CheckDigitRule } from './CheckDigitRule.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,38 +20,49 @@ import type {
 
 export namespace IdentifierSpecification {
   export type PropertyKeys =
-    | 'categoryCodeRange'
+    | 'canonicalTargetId'
     | 'checkDigitAlgorithm'
+    | 'checkDigitPosition'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDeprecated'
-    | 'specificationName'
+    | 'identifierName'
+    | 'identifierRomaji'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'specificationId'
     | 'totalDigitCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly checkDigitRules: CheckDigitRule.ObjectSet;
-    readonly implementation: $SingleLinkAccessor<ImplementationReference>;
-    readonly sourceDocument: $SingleLinkAccessor<PrimarySourceDocument>;
+    readonly specification: JurisdictionProfile.ObjectSet;
+    readonly specifications: $SingleLinkAccessor<SourceExcerpt>;
+    readonly specificationViaSpecificationContainsCheckDigitRule: CheckDigitRule.ObjectSet;
+    readonly specificationViaSpecificationImplementedBy: ImplementationReference.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CategoryCodeRange'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly categoryCodeRange: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CheckDigitAlgorithm'
      */
     readonly checkDigitAlgorithm: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CheckDigitPosition'
+     */
+    readonly checkDigitPosition: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -84,15 +96,33 @@ export namespace IdentifierSpecification {
     /**
      *   property status: active
      *
-     *   display name: 'IsDeprecated'
+     *   display name: 'IdentifierName'
      */
-    readonly isDeprecated: $PropType['boolean'] | undefined;
+    readonly identifierName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpecificationName'
+     *   display name: 'IdentifierRomaji'
      */
-    readonly specificationName: $PropType['string'] | undefined;
+    readonly identifierRomaji: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SpecificationId'
+     */
+    readonly specificationId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +171,7 @@ export interface IdentifierSpecification extends $ObjectTypeDefinition {
     strictProps: IdentifierSpecification.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IdentifierSpecification';
-    description: 'A specific identifier rule (e.g., insurance number, medical institution code) extracted or defined within a primary source document.';
+    description: 'A structured specification for a specific identifier type (e.g., insurance number, medical institution code) including digit widths, category codes, and check-digit algorithms.';
     displayName: 'Identifier Specification';
     icon: {
       type: 'blueprint';
@@ -150,15 +180,16 @@ export interface IdentifierSpecification extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      checkDigitRules: $ObjectMetadata.Link<CheckDigitRule, true>;
-      implementation: $ObjectMetadata.Link<ImplementationReference, false>;
-      sourceDocument: $ObjectMetadata.Link<PrimarySourceDocument, false>;
+      specification: $ObjectMetadata.Link<JurisdictionProfile, true>;
+      specifications: $ObjectMetadata.Link<SourceExcerpt, false>;
+      specificationViaSpecificationContainsCheckDigitRule: $ObjectMetadata.Link<CheckDigitRule, true>;
+      specificationViaSpecificationImplementedBy: $ObjectMetadata.Link<ImplementationReference, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,15 +198,21 @@ export interface IdentifierSpecification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CategoryCodeRange'
+       *   display name: 'CanonicalTargetId'
        */
-      categoryCodeRange: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CheckDigitAlgorithm'
        */
       checkDigitAlgorithm: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CheckDigitPosition'
+       */
+      checkDigitPosition: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +246,33 @@ export interface IdentifierSpecification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDeprecated'
+       *   display name: 'IdentifierName'
        */
-      isDeprecated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      identifierName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpecificationName'
+       *   display name: 'IdentifierRomaji'
        */
-      specificationName: $PropertyDef<'string', 'nullable', 'single'>;
+      identifierRomaji: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SpecificationId'
+       */
+      specificationId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

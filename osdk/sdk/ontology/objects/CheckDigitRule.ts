@@ -17,24 +17,40 @@ import type {
 
 export namespace CheckDigitRule {
   export type PropertyKeys =
+    | 'algorithmName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRecursive'
+    | 'isActive'
     | 'modulus'
-    | 'ruleName'
+    | 'ontologyVerificationState'
+    | 'remainderMapping'
+    | 'repositoryAnchorId'
+    | 'ruleId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'validationExample'
     | 'weightSequence';
 
   export interface Links {
-    readonly specification: $SingleLinkAccessor<IdentifierSpecification>;
+    readonly checkDigitRules: $SingleLinkAccessor<IdentifierSpecification>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AlgorithmName'
+     */
+    readonly algorithmName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,9 +84,9 @@ export namespace CheckDigitRule {
     /**
      *   property status: active
      *
-     *   display name: 'IsRecursive'
+     *   display name: 'IsActive'
      */
-    readonly isRecursive: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +96,27 @@ export namespace CheckDigitRule {
     /**
      *   property status: active
      *
-     *   display name: 'RuleName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ruleName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RemainderMapping'
+     */
+    readonly remainderMapping: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RuleId'
+     */
+    readonly ruleId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,12 +129,6 @@ export namespace CheckDigitRule {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ValidationExample'
-     */
-    readonly validationExample: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface CheckDigitRule extends $ObjectTypeDefinition {
     strictProps: CheckDigitRule.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CheckDigitRule';
-    description: 'A formalized rule describing how a check digit is computed for a given identifier specification.';
+    description: 'A specific check-digit calculation rule extracted from a primary source, defining the algorithm, weights, and modulus used for identifier validation.';
     displayName: 'Check Digit Rule';
     icon: {
       type: 'blueprint';
@@ -146,18 +174,30 @@ export interface CheckDigitRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      specification: $ObjectMetadata.Link<IdentifierSpecification, false>;
+      checkDigitRules: $ObjectMetadata.Link<IdentifierSpecification, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AlgorithmName'
+       */
+      algorithmName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +231,9 @@ export interface CheckDigitRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRecursive'
+       *   display name: 'IsActive'
        */
-      isRecursive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +243,27 @@ export interface CheckDigitRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RuleName'
+       *   display name: 'OntologyVerificationState'
        */
-      ruleName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RemainderMapping'
+       */
+      remainderMapping: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RuleId'
+       */
+      ruleId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,12 +276,6 @@ export interface CheckDigitRule extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ValidationExample'
-       */
-      validationExample: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-emr-claims-primary-sources")
   (:iri-base "https://itonami.cloud/ns/emr-claims-primary-sources#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :emr-claims-primary-sources/PrimarySourceDocument
     (:extends [:kotoba/Resource])
-    (:implements [:emr-claims-primary-sources/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :emr-claims-primary-sources/entityId)
-    (:required [:emr-claims-primary-sources/entityId :emr-claims-primary-sources/documentTitle :emr-claims-primary-sources/issuingAuthority :emr-claims-primary-sources/jurisdictionCode :emr-claims-primary-sources/publicationDate :emr-claims-primary-sources/isCurrentlyEffective :emr-claims-primary-sources/fileFormat])
-    (:invariant "A PrimarySourceDocument must be linked to exactly one JurisdictionProfile, and the issuingAuthority property must match the regulatoryBodyNa")
-    (:meaning "Represents the government body or standards organization that issues authoritative identifier specifications."))
+    (:required [:emr-claims-primary-sources/entityId :emr-claims-primary-sources/documentId :emr-claims-primary-sources/issuingAuthority :emr-claims-primary-sources/jurisdictionCode :emr-claims-primary-sources/publicationDate :emr-claims-primary-sources/documentType :emr-claims-primary-sources/isVerified])
+    (:invariant "A PrimarySourceDocument must have a non-empty issuingAuthority and a publicationDate that is not in the future. Once isVerified is true, the")
+    (:meaning "AuthoritativeReference"))
 
   (class :emr-claims-primary-sources/IdentifierSpecification
     (:extends [:kotoba/Resource])
-    (:implements [:emr-claims-primary-sources/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :emr-claims-primary-sources/entityId)
-    (:required [:emr-claims-primary-sources/entityId :emr-claims-primary-sources/specificationName :emr-claims-primary-sources/totalDigitCount :emr-claims-primary-sources/checkDigitAlgorithm :emr-claims-primary-sources/categoryCodeRange :emr-claims-primary-sources/isDeprecated])
-    (:invariant "An IdentifierSpecification must have a totalDigitCount greater than zero and must be linked to at least one CheckDigitRule.")
-    (:meaning "Encapsulates the structural rules (digit count, category codes, check-digit algorithm) that define a valid identifier."))
-
-  (class :emr-claims-primary-sources/JurisdictionProfile
-    (:extends [:kotoba/Resource])
-    (:implements [:emr-claims-primary-sources/DomainGovernedArtifact])
-    (:primary-key :emr-claims-primary-sources/entityId)
-    (:required [:emr-claims-primary-sources/entityId :emr-claims-primary-sources/jurisdictionCode :emr-claims-primary-sources/jurisdictionName :emr-claims-primary-sources/regulatoryBodyName :emr-claims-primary-sources/dataProtectionLevel :emr-claims-primary-sources/lastUpdated])
-    (:invariant "A JurisdictionProfile must have a unique jurisdictionCode, and no two active profiles may share the same code.")
-    (:meaning "Groups primary source documents and identifier specifications under a common regulatory authority and legal framework."))
-
-  (class :emr-claims-primary-sources/CheckDigitRule
-    (:extends [:kotoba/Resource])
-    (:implements [:emr-claims-primary-sources/DomainGovernedArtifact])
-    (:primary-key :emr-claims-primary-sources/entityId)
-    (:required [:emr-claims-primary-sources/entityId :emr-claims-primary-sources/ruleName :emr-claims-primary-sources/weightSequence :emr-claims-primary-sources/modulus :emr-claims-primary-sources/isRecursive :emr-claims-primary-sources/validationExample])
-    (:invariant "An ImplementationReference must have a conformanceStatus of 'conformant' or 'partial' to be considered valid for downstream consumption.")
-    (:meaning "Links a downstream implementation to the specifications it conforms to, tracking verification status."))
+    (:required [:emr-claims-primary-sources/entityId :emr-claims-primary-sources/specificationId :emr-claims-primary-sources/identifierName :emr-claims-primary-sources/identifierRomaji :emr-claims-primary-sources/totalDigitCount :emr-claims-primary-sources/checkDigitPosition :emr-claims-primary-sources/checkDigitAlgorithm])
+    (:invariant "An IdentifierSpecification must have totalDigitCount > 0 and checkDigitPosition within [0, totalDigitCount-1]. The effectiveFrom date must p")
+    (:meaning "DomainRuleDefinition"))
 
   (class :emr-claims-primary-sources/SourceExcerpt
     (:extends [:kotoba/Resource])
-    (:implements [:emr-claims-primary-sources/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :emr-claims-primary-sources/entityId)
-    (:required [:emr-claims-primary-sources/entityId :emr-claims-primary-sources/excerptText :emr-claims-primary-sources/sourcePageOrSection :emr-claims-primary-sources/languageCode :emr-claims-primary-sources/extractionDate :emr-claims-primary-sources/isVerified])
-    (:invariant "A SourceExcerpt must reference a PrimarySourceDocument and must include a sourcePageOrSection to ensure traceability.")
-    (:meaning "Tracks the origin and verification state of text excerpts extracted from primary source documents."))
+    (:required [:emr-claims-primary-sources/entityId :emr-claims-primary-sources/excerptId :emr-claims-primary-sources/excerptText :emr-claims-primary-sources/pageReference :emr-claims-primary-sources/verificationStatus :emr-claims-primary-sources/verifiedBy :emr-claims-primary-sources/verificationDate])
+    (:invariant "A SourceExcerpt linked to an IdentifierSpecification must have verificationStatus equal to 'verified' before the specification can be marked")
+    (:meaning "VerifiedEvidence"))
+
+  (class :emr-claims-primary-sources/JurisdictionProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :emr-claims-primary-sources/entityId)
+    (:required [:emr-claims-primary-sources/entityId :emr-claims-primary-sources/profileId :emr-claims-primary-sources/regionCode :emr-claims-primary-sources/regionName :emr-claims-primary-sources/regulatoryBody :emr-claims-primary-sources/dataRetentionYears :emr-claims-primary-sources/lastUpdated])
+    (:invariant "A JurisdictionProfile must have a unique regionCode. If egressPermitted is false, no linked ImplementationReference may export data outside")
+    (:meaning "RegulatoryConstraint"))
 
   (class :emr-claims-primary-sources/ImplementationReference
     (:extends [:kotoba/Resource])
-    (:implements [:emr-claims-primary-sources/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :emr-claims-primary-sources/entityId)
-    (:required [:emr-claims-primary-sources/entityId :emr-claims-primary-sources/implementationName :emr-claims-primary-sources/repositoryUrl :emr-claims-primary-sources/language :emr-claims-primary-sources/conformanceStatus :emr-claims-primary-sources/lastVerified])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A reference to a downstream code implementation or library that consumes identifier specifications from this ontology."))
+    (:required [:emr-claims-primary-sources/entityId :emr-claims-primary-sources/implementationId :emr-claims-primary-sources/implementationName :emr-claims-primary-sources/repositoryUrl :emr-claims-primary-sources/conformanceStatus :emr-claims-primary-sources/lastConformanceCheck :emr-claims-primary-sources/testCoveragePercent])
+    (:invariant "An ImplementationReference cannot have conformanceStatus 'conformant' unless all linked IdentifierSpecifications have at least one verified")
+    (:meaning "DownstreamConsumer"))
 
-  (relation :emr-claims-primary-sources/definesSpecification
-    (:from :emr-claims-primary-sources/PrimarySourceDocument)
-    (:to :emr-claims-primary-sources/IdentifierSpecification)
-    (:foreign-key :emr-claims-primary-sources/entityId))
+  (class :emr-claims-primary-sources/CheckDigitRule
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :emr-claims-primary-sources/entityId)
+    (:required [:emr-claims-primary-sources/entityId :emr-claims-primary-sources/ruleId :emr-claims-primary-sources/algorithmName :emr-claims-primary-sources/modulus :emr-claims-primary-sources/weightSequence :emr-claims-primary-sources/remainderMapping :emr-claims-primary-sources/isActive])
+    (:invariant "A CheckDigitRule must have modulus >= 2 and a weightSequence whose length equals totalDigitCount - 1 of its parent IdentifierSpecification.")
+    (:meaning "ValidationAlgorithm"))
 
-  (relation :emr-claims-primary-sources/governsJurisdiction
-    (:from :emr-claims-primary-sources/PrimarySourceDocument)
-    (:to :emr-claims-primary-sources/JurisdictionProfile)
-    (:foreign-key :emr-claims-primary-sources/entityId))
-
-  (relation :emr-claims-primary-sources/appliesCheckDigitRule
-    (:from :emr-claims-primary-sources/IdentifierSpecification)
-    (:to :emr-claims-primary-sources/CheckDigitRule)
-    (:foreign-key :emr-claims-primary-sources/entityId))
-
-  (relation :emr-claims-primary-sources/containsExcerpt
+  (relation :emr-claims-primary-sources/sourceDocumentContainsExcerpt
     (:from :emr-claims-primary-sources/PrimarySourceDocument)
     (:to :emr-claims-primary-sources/SourceExcerpt)
     (:foreign-key :emr-claims-primary-sources/entityId))
 
-  (relation :emr-claims-primary-sources/implementsSpecification
-    (:from :emr-claims-primary-sources/ImplementationReference)
+  (relation :emr-claims-primary-sources/excerptDefinesSpecification
+    (:from :emr-claims-primary-sources/SourceExcerpt)
     (:to :emr-claims-primary-sources/IdentifierSpecification)
     (:foreign-key :emr-claims-primary-sources/entityId))
+
+  (relation :emr-claims-primary-sources/specificationConstrainedByJurisdiction
+    (:from :emr-claims-primary-sources/IdentifierSpecification)
+    (:to :emr-claims-primary-sources/JurisdictionProfile)
+    (:foreign-key :emr-claims-primary-sources/entityId))
+
+  (relation :emr-claims-primary-sources/specificationImplementedBy
+    (:from :emr-claims-primary-sources/IdentifierSpecification)
+    (:to :emr-claims-primary-sources/ImplementationReference)
+    (:foreign-key :emr-claims-primary-sources/entityId))
+
+  (relation :emr-claims-primary-sources/specificationContainsCheckDigitRule
+    (:from :emr-claims-primary-sources/IdentifierSpecification)
+    (:to :emr-claims-primary-sources/CheckDigitRule)
+    (:foreign-key :emr-claims-primary-sources/entityId))
+
+  (cross-relation :emr-claims-primary-sources/emrClaimsPrimarySourcesToRepositoryAnchor
+    (:from :emr-claims-primary-sources/PrimarySourceDocument)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :emr-claims-primary-sources/repositoryAnchorId))
+
+  (cross-relation :emr-claims-primary-sources/emrClaimsPrimarySourcesToCanonicalParent
+    (:from :emr-claims-primary-sources/PrimarySourceDocument)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :emr-claims-primary-sources/canonicalTargetId))
 
   (action :emr-claims-primary-sources/register-primary-source-document
     (:target :emr-claims-primary-sources/PrimarySourceDocument)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new government-issued primary source document into the ontology, linking it to its issuing authority and jurisdiction."))
-
-  (action :emr-claims-primary-sources/extract-identifier-specification
-    (:target :emr-claims-primary-sources/IdentifierSpecification)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Extracts a new identifier specification from a registered primary source document, capturing digit counts, check-digit algorithms, and category codes."))
+    (:meaning "Register a new government-published primary source document into the ontology, capturing issuing authority, jurisdiction, and publication metadata."))
 
   (action :emr-claims-primary-sources/verify-source-excerpt
     (:target :emr-claims-primary-sources/SourceExcerpt)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a source excerpt as verified by a domain expert, confirming its accuracy against the original document."))
+    (:meaning "Mark a source excerpt as verified by a domain expert, recording the verifier identity, confidence score, and verification timestamp."))
 
   (action :emr-claims-primary-sources/update-jurisdiction-profile
     (:target :emr-claims-primary-sources/JurisdictionProfile)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Updates the regulatory body, data protection level, or last-updated timestamp for a jurisdiction profile."))
+    (:meaning "Update an existing jurisdiction profile with new regulatory constraints, egress permissions, or data retention requirements."))
 
   (action :emr-claims-primary-sources/record-implementation-conformance
     (:target :emr-claims-primary-sources/ImplementationReference)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Records or updates the conformance status of a downstream implementation against one or more identifier specifications."))
+    (:meaning "Record the conformance status of a downstream implementation against identifier specifications, including test coverage metrics."))
+
+  (action :emr-claims-primary-sources/extract-identifier-specification
+    (:target :emr-claims-primary-sources/IdentifierSpecification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Extract a new identifier specification from verified source excerpts, defining digit widths, check-digit algorithms, and category codes."))
 
 )
